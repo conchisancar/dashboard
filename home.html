@@ -1,0 +1,563 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Home · Conchi Sancar</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,wght@0,300;0,400;0,500;0,600;1,400&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg:     #1c1c27;
+  --bg2:    #242435;
+  --bg3:    #2a2a3d;
+  --bg4:    #31314a;
+  --border: rgba(255,255,255,0.07);
+  --bord2:  rgba(255,255,255,0.13);
+  --text:   #dde1f0;
+  --text2:  #8f94b0;
+  --text3:  #555a78;
+  --green:  #2dd4a0;
+  --green2: rgba(45,212,160,0.13);
+  --amber:  #f5a623;
+  --amber2: rgba(245,166,35,0.13);
+  --red:    #f05d5d;
+  --red2:   rgba(240,93,93,0.13);
+  --blue:   #5b8dee;
+  --blue2:  rgba(91,141,238,0.13);
+  --purple: #a78bfa;
+  --purp2:  rgba(167,139,250,0.13);
+  --pink:   #f472b6;
+  --pink2:  rgba(244,114,182,0.13);
+  --teal:   #22d3ee;
+  --r:      10px;
+  --rsm:    6px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'DM Sans',sans-serif;background:var(--bg);color:var(--text);font-size:13px;min-height:100vh}
+a{color:inherit;text-decoration:none}
+
+/* TOPBAR */
+.topbar{background:var(--bg2);border-bottom:1px solid var(--border);padding:12px 24px;display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;z-index:200}
+.topbar-left{display:flex;align-items:center;gap:14px}
+.logo{width:32px;height:32px;background:linear-gradient(135deg,#2dd4a0,#5b8dee);border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:15px;flex-shrink:0}
+.topbar-title{font-size:15px;font-weight:600}
+.topbar-sub{font-size:11px;color:var(--text2);margin-top:1px}
+.topbar-right{display:flex;align-items:center;gap:10px}
+.meta{font-size:11px;color:var(--text3);font-family:'DM Mono',monospace}
+.btn{border:1px solid var(--bord2);background:var(--bg3);color:var(--text);padding:5px 13px;border-radius:var(--rsm);cursor:pointer;font-size:12px;font-family:'DM Sans',sans-serif;display:flex;align-items:center;gap:6px;transition:all .15s}
+.btn:hover{border-color:var(--green);color:var(--green)}
+.btn.loading{opacity:.5;pointer-events:none}
+.spin{animation:spin 1s linear infinite;display:inline-block}
+@keyframes spin{to{transform:rotate(360deg)}}
+.sdot{width:7px;height:7px;border-radius:50%;background:var(--text3);transition:background .3s;flex-shrink:0}
+.sdot.ok{background:var(--green);box-shadow:0 0 6px var(--green)}
+.sdot.err{background:var(--red)}
+
+/* CONFIG */
+.cfgbar{background:var(--bg2);border-bottom:1px solid var(--border);padding:8px 24px;display:flex;align-items:center;gap:14px}
+.cfglbl{font-size:10px;color:var(--text3);font-family:'DM Mono',monospace;text-transform:uppercase;letter-spacing:.5px}
+.cfginput{background:var(--bg3);border:1px solid var(--border);color:var(--text);padding:5px 10px;border-radius:var(--rsm);font-size:11px;font-family:'DM Mono',monospace;transition:border-color .2s}
+.cfginput:focus{outline:none;border-color:var(--green)}
+.cfginput::placeholder{color:var(--text3)}
+.btnconn{background:var(--green);color:#111;border:none;padding:6px 14px;border-radius:var(--rsm);cursor:pointer;font-size:12px;font-weight:600;font-family:'DM Sans',sans-serif;transition:opacity .2s}
+.btnconn:hover{opacity:.85}
+
+/* GRID */
+.grid{padding:20px 24px;display:grid;grid-template-columns:1fr 1fr 1fr;grid-template-rows:auto;gap:16px}
+
+/* PANELS */
+.panel{background:var(--bg2);border:1px solid var(--border);border-radius:var(--r);display:flex;flex-direction:column;overflow:hidden}
+.panel.wide{grid-column:1/3}
+.panel.full{grid-column:1/4}
+.panel.right{grid-column:3/4;grid-row:1/3}
+
+.phead{padding:14px 18px 12px;border-bottom:1px solid var(--border);display:flex;align-items:center;justify-content:space-between;flex-shrink:0}
+.ptitle{font-size:13px;font-weight:500;display:flex;align-items:center;gap:7px}
+.ptitle-icon{font-size:15px}
+.pbadge{font-size:10px;background:var(--bg3);border:1px solid var(--border);color:var(--text2);padding:2px 8px;border-radius:20px;font-family:'DM Mono',monospace}
+.pbody{flex:1;overflow-y:auto;padding:0}
+.pbody.pad{padding:14px 18px}
+
+/* HOY CALENDARIO */
+.today-head{padding:12px 18px 8px;border-bottom:1px solid var(--border)}
+.today-date{font-size:22px;font-weight:600;font-family:'DM Mono',monospace;color:var(--green);line-height:1}
+.today-weekday{font-size:11px;color:var(--text2);margin-top:2px}
+.cal-empty{padding:20px 18px;text-align:center;color:var(--text3);font-size:12px}
+.cal-task{padding:10px 18px;border-bottom:1px solid var(--border);display:flex;align-items:flex-start;gap:10px;transition:background .15s}
+.cal-task:hover{background:rgba(255,255,255,.02)}
+.cal-task:last-child{border-bottom:none}
+.cal-time{font-size:10px;font-family:'DM Mono',monospace;color:var(--text3);width:36px;flex-shrink:0;margin-top:1px}
+.cal-info{flex:1;min-width:0}
+.cal-name{font-size:12px;font-weight:500;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cal-meta{font-size:10px;color:var(--text2);margin-top:2px}
+.cal-dot{width:6px;height:6px;border-radius:50%;flex-shrink:0;margin-top:5px}
+
+/* TAREAS SIMPLES */
+.ts-filters{padding:10px 18px;border-bottom:1px solid var(--border);display:flex;gap:6px;flex-wrap:wrap}
+.fchip{font-size:10px;padding:3px 10px;border-radius:20px;border:1px solid var(--border);color:var(--text2);cursor:pointer;background:transparent;font-family:'DM Sans',sans-serif;transition:all .15s}
+.fchip.act{background:var(--blue2);border-color:var(--blue);color:#93c5fd}
+.ts-row{padding:9px 18px;border-bottom:1px solid var(--border);display:flex;align-items:center;gap:10px;cursor:pointer;transition:background .15s}
+.ts-row:hover{background:rgba(255,255,255,.02)}
+.ts-row:last-child{border-bottom:none}
+.ts-check{width:14px;height:14px;border-radius:3px;border:1.5px solid var(--text3);flex-shrink:0;display:flex;align-items:center;justify-content:center;transition:all .15s}
+.ts-check.done{background:var(--green);border-color:var(--green)}
+.ts-name{flex:1;font-size:12px;font-weight:400;line-height:1.3}
+.ts-name.done{text-decoration:line-through;color:var(--text3)}
+.ts-status{font-size:10px;padding:2px 7px;border-radius:10px;white-space:nowrap;flex-shrink:0}
+.ts-due{font-size:10px;color:var(--text3);font-family:'DM Mono',monospace;flex-shrink:0}
+.ts-due.over{color:#fca5a5}
+
+/* KANBAN */
+.kanban-wrap{padding:14px 18px;display:flex;gap:10px;overflow-x:auto;flex:1}
+.kanban-col{flex-shrink:0;width:185px;display:flex;flex-direction:column;gap:8px}
+.kcol-head{font-size:10px;font-weight:500;letter-spacing:.5px;text-transform:uppercase;color:var(--text2);padding:4px 8px;border-radius:var(--rsm);background:var(--bg3);border:1px solid var(--border);display:flex;align-items:center;justify-content:space-between}
+.kcol-count{font-family:'DM Mono',monospace;font-size:10px;color:var(--text3)}
+.kcard{background:var(--bg3);border:1px solid var(--border);border-radius:var(--rsm);padding:10px 12px;cursor:pointer;transition:all .15s;position:relative;overflow:hidden}
+.kcard::before{content:'';position:absolute;left:0;top:0;bottom:0;width:3px}
+.kcard:hover{border-color:var(--bord2);transform:translateY(-1px)}
+.kcard-name{font-size:12px;font-weight:500;line-height:1.3;margin-bottom:5px}
+.kcard-list{font-size:10px;color:var(--text3)}
+.kcard-due{font-size:10px;margin-top:6px;display:flex;align-items:center;gap:4px}
+.kcard-due.ok{color:var(--text3)}
+.kcard-due.over{color:#fca5a5}
+.kcard-due.soon{color:#fcd34d}
+
+/* STATUS COLORS */
+.s-r1::before,.s-r1 .kcol-head{border-color:transparent}
+.sc-green::before{background:var(--green)}
+.sc-blue::before{background:var(--blue)}
+.sc-amber::before{background:var(--amber)}
+.sc-purple::before{background:var(--purple)}
+.sc-red::before{background:var(--red)}
+.sc-teal::before{background:var(--teal)}
+.sc-pink::before{background:var(--pink)}
+.sc-gray::before{background:var(--text3)}
+
+/* NOTIFICACIONES */
+.notif-item{padding:11px 18px;border-bottom:1px solid var(--border);display:flex;gap:10px;align-items:flex-start;cursor:pointer;transition:background .15s}
+.notif-item:hover{background:rgba(255,255,255,.02)}
+.notif-item:last-child{border-bottom:none}
+.notif-item.unread{background:rgba(91,141,238,.04)}
+.notif-dot{width:7px;height:7px;border-radius:50%;background:var(--blue);flex-shrink:0;margin-top:4px}
+.notif-dot.read{background:transparent;border:1px solid var(--text3)}
+.notif-body{flex:1;min-width:0}
+.notif-title{font-size:12px;font-weight:500;line-height:1.3;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.notif-sub{font-size:10px;color:var(--text2);margin-top:2px}
+.notif-time{font-size:10px;color:var(--text3);font-family:'DM Mono',monospace;flex-shrink:0;margin-top:1px}
+
+/* PILL */
+.pill{display:inline-block;padding:2px 8px;border-radius:20px;font-size:10px;font-weight:500}
+.pill-green{background:var(--green2);color:#6ee7b7;border:1px solid rgba(45,212,160,.25)}
+.pill-blue{background:var(--blue2);color:#93c5fd;border:1px solid rgba(91,141,238,.25)}
+.pill-amber{background:var(--amber2);color:#fcd34d;border:1px solid rgba(245,166,35,.25)}
+.pill-red{background:var(--red2);color:#fca5a5;border:1px solid rgba(240,93,93,.25)}
+.pill-purple{background:var(--purp2);color:#c4b5fd;border:1px solid rgba(167,139,250,.25)}
+.pill-gray{background:var(--bg3);color:var(--text2);border:1px solid var(--border)}
+
+/* EMPTY */
+.empty{padding:28px 18px;text-align:center;color:var(--text3);font-size:12px}
+.empty-icon{font-size:28px;margin-bottom:8px;display:block;opacity:.5}
+
+/* ERRBAR */
+.errbar{background:var(--red2);border-bottom:1px solid rgba(240,93,93,.3);color:#fca5a5;padding:8px 24px;font-size:12px;display:none}
+</style>
+</head>
+<body>
+
+<div class="topbar">
+  <div class="topbar-left">
+    <div class="logo">🏠</div>
+    <div>
+      <div class="topbar-title">Home · Conchi Sancar</div>
+      <div class="topbar-sub" id="hdr-sub">Panel de inicio</div>
+    </div>
+  </div>
+  <div class="topbar-right">
+    <div class="meta" id="hdr-time">—</div>
+    <div class="sdot" id="sdot"></div>
+    <button class="btn" id="btnref" onclick="loadAll()"><span id="reficon">↻</span> Actualizar</button>
+  </div>
+</div>
+
+<div class="cfgbar">
+  <span class="cfglbl">Token</span>
+  <input class="cfginput" type="password" id="inp-token" placeholder="pk_..." style="width:260px" value="pk_38522587_6AZUD22IUW6OIDN1BKWOQEQMD0B6Z2RA">
+  <button class="btnconn" onclick="loadAll()">⚡ Conectar</button>
+  <span class="meta" id="sts-txt">Sin conectar</span>
+</div>
+
+<div class="errbar" id="errbar"></div>
+
+<div class="grid">
+
+  <!-- HOY: columna derecha, 2 filas -->
+  <div class="panel right" id="panel-hoy">
+    <div class="phead">
+      <span class="ptitle"><span class="ptitle-icon">📅</span>Hoy</span>
+      <span class="pbadge" id="hoy-badge">—</span>
+    </div>
+    <div class="today-head">
+      <div class="today-date" id="today-date">—</div>
+      <div class="today-weekday" id="today-weekday">—</div>
+    </div>
+    <div class="pbody" id="hoy-body">
+      <div class="empty"><span class="empty-icon">📅</span>Cargando tareas de hoy...</div>
+    </div>
+  </div>
+
+  <!-- TAREAS SIMPLES -->
+  <div class="panel wide">
+    <div class="phead">
+      <span class="ptitle"><span class="ptitle-icon">✅</span>Tareas Simples</span>
+      <span class="pbadge" id="ts-badge">—</span>
+    </div>
+    <div class="ts-filters" id="ts-filters"></div>
+    <div class="pbody" style="max-height:320px" id="ts-body">
+      <div class="empty"><span class="empty-icon">✅</span>Cargando tareas...</div>
+    </div>
+  </div>
+
+  <!-- NOTIFICACIONES -->
+  <div class="panel full">
+    <div class="phead">
+      <span class="ptitle"><span class="ptitle-icon">🔔</span>Avisos y notificaciones</span>
+      <span class="pbadge" id="notif-badge">—</span>
+    </div>
+    <div class="pbody" style="max-height:220px" id="notif-body">
+      <div class="empty"><span class="empty-icon">🔔</span>Cargando notificaciones...</div>
+    </div>
+  </div>
+
+  <!-- ASESORÍA INFINITA -->
+  <div class="panel full">
+    <div class="phead">
+      <span class="ptitle"><span class="ptitle-icon">♾️</span>Clientes Asesoría Infinita</span>
+      <span class="pbadge" id="ai-badge">—</span>
+    </div>
+    <div class="pbody" style="max-height:260px" id="ai-body">
+      <div class="empty"><span class="empty-icon">♾️</span>Cargando clientes...</div>
+    </div>
+  </div>
+
+  <!-- SISTEMA OCC -->
+  <div class="panel full">
+    <div class="phead">
+      <span class="ptitle"><span class="ptitle-icon">🔷</span>Clientes Sistema OCC</span>
+      <span class="pbadge" id="occ-badge">—</span>
+    </div>
+    <div class="pbody" style="max-height:240px" id="occ-body">
+      <div class="empty"><span class="empty-icon">🔷</span>Cargando clientes...</div>
+    </div>
+  </div>
+
+</div>
+
+<script>
+const BASE = 'https://api.clickup.com/api/v2';
+const LIST_TS   = '901206242060'; // Tareas simples
+const LIST_AI1  = '901212995307'; // Asesoría Infinita Mentoring
+const LIST_AI2  = '901217802387'; // Asesoría Infinita Individual
+const LIST_OCC  = '901214402444'; // Sistema OCC
+
+// Paleta de statuses
+const STATUS_COLORS = {
+  // Tareas simples (días de la semana)
+  'lunes':'blue','martes':'blue','miércoles':'blue','jueves':'blue','viernes':'blue',
+  'a medio plazo':'amber','a largo plazo':'gray',
+  // AI
+  'reunión inicial':'teal','reunión 1':'blue','reunión 2':'purple',
+  'hecho diagnóstico':'green',
+  // OCC
+  'sesión previa':'teal','sesión 1':'blue','sesión 2':'purple',
+  'sesión 3':'pink','implementación hecha':'green',
+  // Genéricos
+  'done':'green','closed':'gray','complete':'green','in progress':'blue',
+  'open':'gray','to do':'gray'
+};
+
+function getToken() { return document.getElementById('inp-token').value.trim(); }
+
+function setStatus(ok, msg) {
+  document.getElementById('sdot').className = 'sdot ' + (ok?'ok':'err');
+  document.getElementById('sts-txt').textContent = msg;
+}
+function showErr(msg) {
+  const b = document.getElementById('errbar');
+  b.style.display = 'block';
+  b.textContent = '⚠ ' + msg;
+  setTimeout(()=>b.style.display='none', 7000);
+}
+
+async function api(path) {
+  const r = await fetch(BASE + path, { headers:{'Authorization':getToken()} });
+  if (!r.ok) {
+    let d=''; try{const j=await r.json();d=j.err||j.error||'';}catch(e){}
+    throw new Error('HTTP '+r.status+(d?' · '+d:''));
+  }
+  return r.json();
+}
+
+async function listTasks(listId) {
+  let all=[], page=0;
+  while(true) {
+    const r = await api('/list/'+listId+'/task?page='+page+'&subtasks=false&include_closed=false');
+    all.push(...(r.tasks||[]));
+    if(r.last_page || !(r.tasks||[]).length) break;
+    page++;
+    if(page>5) break;
+  }
+  return all;
+}
+
+// ── HOY ──────────────────────────────────────────────────────────────────────
+function renderHoy(allTasks) {
+  const now = new Date();
+  const dayStart = new Date(now.getFullYear(), now.getMonth(), now.getDate()).getTime();
+  const dayEnd   = dayStart + 86400000;
+
+  const weekdays = ['Domingo','Lunes','Martes','Miércoles','Jueves','Viernes','Sábado'];
+  const months   = ['enero','febrero','marzo','abril','mayo','junio','julio','agosto','septiembre','octubre','noviembre','diciembre'];
+  document.getElementById('today-date').textContent = now.getDate() + ' ' + months[now.getMonth()];
+  document.getElementById('today-weekday').textContent = weekdays[now.getDay()] + ', ' + now.getFullYear();
+
+  // Tareas con due_date hoy
+  const hoy = allTasks
+    .filter(t => t.due_date && parseInt(t.due_date) >= dayStart && parseInt(t.due_date) < dayEnd)
+    .sort((a,b) => parseInt(a.due_date) - parseInt(b.due_date));
+
+  // También incluye tareas cuyo STATUS sea el día de la semana de hoy
+  const todayName = weekdays[now.getDay()].toLowerCase();
+  const porDia = allTasks
+    .filter(t => t.status?.toLowerCase() === todayName && !t.due_date)
+    .filter(t => !hoy.find(h => h.id === t.id));
+
+  const combined = [...hoy, ...porDia];
+  document.getElementById('hoy-badge').textContent = combined.length + ' tareas';
+
+  if (!combined.length) {
+    document.getElementById('hoy-body').innerHTML =
+      '<div class="empty"><span class="empty-icon">🎉</span>Sin tareas para hoy</div>';
+    return;
+  }
+
+  const listColors = {
+    'Tareas simples':'blue', 'ASESORIA INFINITA-MENTORING':'purple',
+    'ASESORIA INFINITA INDIVIDUAL':'purple', 'SISTEMA OCC':'teal'
+  };
+
+  document.getElementById('hoy-body').innerHTML = combined.map(t => {
+    const lname = t.list?.name || '';
+    const c = listColors[lname] || 'gray';
+    const ts = t.due_date ? new Date(parseInt(t.due_date)).toLocaleTimeString('es-ES',{hour:'2-digit',minute:'2-digit'}) : '—';
+    const isOver = t.due_date && parseInt(t.due_date) < Date.now();
+    return `<div class="cal-task" onclick="window.open('${t.url}','_blank')">
+      <div class="cal-dot" style="background:var(--${c})"></div>
+      <div class="cal-info">
+        <div class="cal-name">${t.name}</div>
+        <div class="cal-meta">${lname} · <span class="pill pill-${c}" style="font-size:9px">${t.status||'—'}</span></div>
+      </div>
+      <div class="cal-time${isOver?' ts-due over':''}">${ts}</div>
+    </div>`;
+  }).join('');
+}
+
+// ── TAREAS SIMPLES ────────────────────────────────────────────────────────────
+let tsAll = [], tsFilter = 'todos';
+function renderTS(tasks) {
+  tsAll = tasks;
+  // Obtener todos los statuses únicos
+  const statuses = [...new Set(tasks.map(t=>t.status).filter(Boolean))];
+  const filterBar = document.getElementById('ts-filters');
+  filterBar.innerHTML = ['todos',...statuses].map(s =>
+    `<button class="fchip${s===tsFilter?' act':''}" onclick="setTsFilter('${s}')">${s}</button>`
+  ).join('');
+  applyTsFilter();
+}
+
+function setTsFilter(f) {
+  tsFilter = f;
+  document.querySelectorAll('.fchip').forEach(c => c.classList.toggle('act', c.textContent===f));
+  applyTsFilter();
+}
+
+function applyTsFilter() {
+  const tasks = tsFilter === 'todos' ? tsAll : tsAll.filter(t=>t.status===tsFilter);
+  document.getElementById('ts-badge').textContent = tasks.length + ' tareas';
+  if (!tasks.length) {
+    document.getElementById('ts-body').innerHTML = '<div class="empty">Sin tareas en esta categoría</div>';
+    return;
+  }
+  const now = Date.now();
+  document.getElementById('ts-body').innerHTML = tasks.map(t => {
+    const sc = STATUS_COLORS[t.status?.toLowerCase()] || 'gray';
+    const isOver = t.due_date && parseInt(t.due_date) < now;
+    const isSoon = t.due_date && !isOver && parseInt(t.due_date) < now + 2*86400000;
+    const dstr = t.due_date ? fmtDate(parseInt(t.due_date)) : '';
+    return `<div class="ts-row" onclick="window.open('${t.url}','_blank')">
+      <div class="ts-check"></div>
+      <div class="ts-name">${t.name}</div>
+      <span class="pill pill-${sc}" style="font-size:10px">${t.status||'—'}</span>
+      ${dstr ? `<span class="ts-due${isOver?' over':isSoon?' soon':''}">${dstr}</span>` : ''}
+    </div>`;
+  }).join('');
+}
+
+// ── KANBAN HELPER ─────────────────────────────────────────────────────────────
+function renderKanban(tasks, containerId, badgeId, statusOrder) {
+  document.getElementById(badgeId).textContent = tasks.length + ' clientes';
+  if (!tasks.length) {
+    document.getElementById(containerId).innerHTML = '<div class="empty"><span class="empty-icon">🔍</span>Sin datos</div>';
+    return;
+  }
+
+  // Agrupar por status respetando el orden
+  const groups = {};
+  for (const t of tasks) {
+    const s = t.status || 'sin estado';
+    if (!groups[s]) groups[s] = [];
+    groups[s].push(t);
+  }
+
+  // Ordenar columnas: primero los del statusOrder, luego el resto
+  const ordered = [
+    ...statusOrder.filter(s=>groups[s]),
+    ...Object.keys(groups).filter(s=>!statusOrder.includes(s))
+  ];
+
+  const now = Date.now();
+  const cols = ordered.map(status => {
+    const c = STATUS_COLORS[status?.toLowerCase()] || 'gray';
+    const cards = groups[status].map(t => {
+      const isOver = t.due_date && parseInt(t.due_date) < now;
+      const isSoon = t.due_date && !isOver && parseInt(t.due_date) < now + 7*86400000;
+      const dstr = t.due_date ? fmtDate(parseInt(t.due_date)) : null;
+      return `<div class="kcard sc-${c}" onclick="window.open('${t.url}','_blank')">
+        <div class="kcard-name">${t.name}</div>
+        <div class="kcard-list">${t.list?.name||''}</div>
+        ${dstr ? `<div class="kcard-due ${isOver?'over':isSoon?'soon':'ok'}">📅 ${dstr}</div>` : ''}
+      </div>`;
+    }).join('');
+
+    return `<div class="kanban-col">
+      <div class="kcol-head">
+        <span>${status}</span>
+        <span class="kcol-count">${groups[status].length}</span>
+      </div>
+      ${cards}
+    </div>`;
+  }).join('');
+
+  document.getElementById(containerId).innerHTML =
+    `<div class="kanban-wrap">${cols}</div>`;
+}
+
+// ── NOTIFICACIONES ────────────────────────────────────────────────────────────
+async function loadNotifications() {
+  try {
+    const data = await api('/user/notifications?assignee=true&group_by=task&exclude_archived=true&page=0&include_reactions=true');
+    const notifs = data.notifications || [];
+    document.getElementById('notif-badge').textContent = notifs.length + ' avisos';
+
+    if (!notifs.length) {
+      document.getElementById('notif-body').innerHTML =
+        '<div class="empty"><span class="empty-icon">✅</span>Sin notificaciones pendientes</div>';
+      return;
+    }
+
+    document.getElementById('notif-body').innerHTML = notifs.slice(0,20).map(n => {
+      const read = n.read;
+      const title = n.item?.name || n.notification_type || 'Notificación';
+      const sub = n.item?.list?.name || n.space?.name || '';
+      const ts = n.date ? timeAgo(parseInt(n.date)) : '';
+      return `<div class="notif-item${read?'':' unread'}" onclick="window.open('https://app.clickup.com/t/${n.item?.id||''}','_blank')">
+        <div class="notif-dot${read?' read':''}"></div>
+        <div class="notif-body">
+          <div class="notif-title">${title}</div>
+          <div class="notif-sub">${sub}</div>
+        </div>
+        <div class="notif-time">${ts}</div>
+      </div>`;
+    }).join('');
+  } catch(e) {
+    // Notificaciones puede fallar por permisos — mostrar fallback informativo
+    document.getElementById('notif-body').innerHTML =
+      '<div class="empty"><span class="empty-icon">🔔</span>Para ver notificaciones, ábrelas directamente en ClickUp</div>';
+    document.getElementById('notif-badge').textContent = '—';
+  }
+}
+
+// ── UTILS ─────────────────────────────────────────────────────────────────────
+function fmtDate(ts) {
+  const d = new Date(ts);
+  return d.getDate().toString().padStart(2,'0')+'/'+(d.getMonth()+1).toString().padStart(2,'0');
+}
+function timeAgo(ts) {
+  const diff = Date.now() - ts;
+  const m = Math.floor(diff/60000);
+  if (m < 1) return 'ahora';
+  if (m < 60) return m+'m';
+  const h = Math.floor(m/60);
+  if (h < 24) return h+'h';
+  return Math.floor(h/24)+'d';
+}
+
+// ── MAIN LOAD ─────────────────────────────────────────────────────────────────
+async function loadAll() {
+  const btn = document.getElementById('btnref');
+  const icon = document.getElementById('reficon');
+  btn.classList.add('loading');
+  icon.classList.add('spin');
+
+  try {
+    if (!getToken()) { showErr('Introduce tu token de ClickUp'); return; }
+    setStatus(false, 'Cargando...');
+
+    // Leer las 4 listas en paralelo
+    const [tstasks, ai1tasks, ai2tasks, occtasks] = await Promise.all([
+      listTasks(LIST_TS),
+      listTasks(LIST_AI1),
+      listTasks(LIST_AI2),
+      listTasks(LIST_OCC)
+    ]);
+
+    const allTasks = [...tstasks, ...ai1tasks, ...ai2tasks, ...occtasks];
+
+    // HOY (todas las fuentes)
+    renderHoy(allTasks);
+
+    // TAREAS SIMPLES
+    renderTS(tstasks);
+
+    // ASESORÍA INFINITA (kanban)
+    const aiTasks = [...ai1tasks, ...ai2tasks];
+    const aiOrder = ['reunión inicial','reunión 1','reunión 2','hecho diagnóstico'];
+    renderKanban(aiTasks, 'ai-body', 'ai-badge', aiOrder);
+
+    // SISTEMA OCC (kanban)
+    const occOrder = ['sesión previa','sesión 1','sesión 2','sesión 3','implementación hecha'];
+    renderKanban(occtasks, 'occ-body', 'occ-badge', occOrder);
+
+    // NOTIFICACIONES (llamada separada)
+    loadNotifications();
+
+    setStatus(true, 'Conectado');
+    document.getElementById('hdr-time').textContent = 'Actualizado: '+new Date().toLocaleTimeString('es-ES',{hour:'2-digit',minute:'2-digit'});
+    document.getElementById('hdr-sub').textContent = 'Conchi · '+allTasks.length+' tareas cargadas';
+
+  } catch(e) {
+    setStatus(false, 'Error');
+    showErr(e.message);
+    console.error(e);
+  } finally {
+    btn.classList.remove('loading');
+    icon.classList.remove('spin');
+  }
+}
+
+// Auto-carga al inicio
+window.addEventListener('load', loadAll);
+// Auto-refresh cada 5 minutos
+setInterval(loadAll, 5 * 60 * 1000);
+</script>
+</body>
+</html>
